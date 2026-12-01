@@ -5,7 +5,7 @@
 */
 'use strict';
 (() => {
-  const VERSION = '1.0.0';
+  const VERSION = '1.1.0';
   const LISTAS = window.LISTAS;
   const TAGS = { f: 'FOTO', p: 'PREG', m: 'MED' };
   const FULL_MAX = 2400, FULL_Q = 0.84, THUMB_MAX = 360, THUMB_Q = 0.7;
@@ -479,7 +479,7 @@
       el('span', { class: 'tag', text: 'FOTO' }), 'tomar foto  ',
       el('span', { class: 'tag', text: 'PREG' }), 'preguntar  ',
       el('span', { class: 'tag', text: 'MED' }), 'medir. ',
-      'Toca el círculo para marcar hecho o no aplica. Para dictar, usa el micrófono del teclado.');
+      'En cada foto puedes usar la cámara o elegir de la galería. Toca el círculo para marcar hecho o no aplica. Para dictar, usa el micrófono del teclado.');
 
     const secsEl = el('div', { class: 'secs' });
     const vis = visibleSecs();
@@ -558,8 +558,11 @@
       const box = el('div', { class: 'thumbs' });
       const cntEl = el('span', { class: 'cnt' });
       main.append(box);
-      li.append(el('button', { class: 'cam', type: 'button', 'aria-label': 'Tomar foto', onclick: () => takePhoto(s.key, it.id, false) },
-        el('span', { class: 'ico', html: ICON.cam }), cntEl));
+      li.append(el('div', { class: 'acts' },
+        el('button', { class: 'cam', type: 'button', 'aria-label': 'Tomar foto', onclick: () => takePhoto(s.key, it.id, false) },
+          el('span', { class: 'ico', html: ICON.cam }), cntEl),
+        el('button', { class: 'cam gal', type: 'button', 'aria-label': 'Elegir de la galería', onclick: () => takePhoto(s.key, it.id, true) },
+          el('span', { class: 'ico', html: ICON.gal }))));
       fillThumbs(box, s.key, it.id, cntEl);
     } else if (it.k === 'p' || it.k === 'm') {
       const d = dataOf(s);

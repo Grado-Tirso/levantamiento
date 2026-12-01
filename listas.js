@@ -43,8 +43,8 @@ window.LISTAS = {
         { k: 'p', id: 'noche-invierno', t: '¿Cuántos chillers operan de noche y en invierno, y a qué carga? ¿Se apaga la planta algún mes?' },
         { k: 'p', id: 'bms-planos', t: '¿Tienen BMS con históricos? ¿Planos de aire acondicionado e hidráulica?' }
       ]},
-      { id: 'alb', title: 'Albercas', hint: '', items: [
-        { k: 'f', id: 'albercas', t: 'Cada alberca, 2 o 3 ángulos' },
+      { id: 'alb', title: 'Alberca o jacuzzi', repeat: true, add: 'Agregar otra alberca o jacuzzi', remove: 'Quitar esta alberca o jacuzzi', labelHint: 'Nombre, ej. Alberca principal, Jacuzzi adultos', hint: 'Una por cada alberca o jacuzzi. Si el cuarto de filtrado es compartido, fotografíalo una vez y en las demás márcalo como no aplica.', items: [
+        { k: 'f', id: 'albercas', t: 'Alberca o jacuzzi, 2 o 3 ángulos' },
         { k: 'f', id: 'filtrado', t: 'Cuarto de filtrado y calentadores' },
         { k: 'f', id: 'placa-bomba', t: 'Placa de la bomba de filtración' },
         { k: 'p', id: 'operacion', t: '¿Qué temperatura, de qué hora a qué hora calientan, en qué temporada, y la cubierta se pone de verdad?' },
@@ -76,8 +76,8 @@ window.LISTAS = {
         { k: 'p', id: 'mapa-gas', t: '¿Qué alimenta cada tanque o medidor de gas: alberca, regaderas, vapor, cocina?' },
         { k: 'p', id: 'gas-proveedor', t: 'Gas: ¿quién es el proveedor, el tanque es propio o en comodato, hay consumo mínimo?' }
       ]},
-      { id: 'alb', title: 'Albercas', hint: 'Antes de cada una, foto rótulo.', items: [
-        { k: 'f', id: 'albercas', t: 'Cada alberca, 2 o 3 ángulos' },
+      { id: 'alb', title: 'Alberca o jacuzzi', repeat: true, add: 'Agregar otra alberca o jacuzzi', remove: 'Quitar esta alberca o jacuzzi', labelHint: 'Nombre, ej. Alberca techada, Chapoteadero', hint: 'Una por cada alberca, chapoteadero o jacuzzi.', items: [
+        { k: 'f', id: 'albercas', t: 'Alberca o jacuzzi, 2 o 3 ángulos' },
         { k: 'p', id: 'temp-horario', t: 'Temperatura actual y deseada, horario de uso y de calentamiento' },
         { k: 'p', id: 'cubierta', t: 'Cubierta: pregúntale a mantenimiento si la ponen todas las noches, de qué tipo es y en qué estado está' },
         { k: 'm', id: 'medidas', t: 'Largo, ancho y profundidad mínima y máxima, si no hay plano' },

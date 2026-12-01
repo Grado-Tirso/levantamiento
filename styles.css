@@ -187,6 +187,9 @@ p, h1, h2, h3 { margin: 0; }
   background: var(--surface); color: var(--fg); display: grid; place-items: center; touch-action: manipulation; margin-top: 2px;
 }
 .cam .ico svg { width: 25px; height: 25px; }
+.acts { display: grid; gap: 6px; justify-items: center; }
+.cam.gal { height: 38px; background: var(--bg); margin-top: 0; }
+.cam.gal .ico svg { width: 21px; height: 21px; }
 .cnt {
   position: absolute; top: -7px; right: -7px; min-width: 20px; height: 20px; border-radius: 10px;
   background: var(--fg); color: var(--bg); font-size: 12px; font-weight: 500; display: grid; place-items: center; padding: 0 5px;
