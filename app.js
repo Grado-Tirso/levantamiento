@@ -5,7 +5,7 @@
 */
 'use strict';
 (() => {
-  const VERSION = '1.1.0';
+  const VERSION = '1.2.0';
   const LISTAS = window.LISTAS;
   const TAGS = { f: 'FOTO', p: 'PREG', m: 'MED' };
   const FULL_MAX = 2400, FULL_Q = 0.84, THUMB_MAX = 360, THUMB_Q = 0.7;
@@ -557,7 +557,10 @@
     if (it.k === 'f') {
       const box = el('div', { class: 'thumbs' });
       const cntEl = el('span', { class: 'cnt' });
-      main.append(box);
+      const d = dataOf(s);
+      const cmt = el('textarea', { class: 'ans cmt', rows: '1', placeholder: 'Comentario', 'aria-label': 'Comentario', value: d.a[it.id] || '' });
+      cmt.addEventListener('input', () => { d.a[it.id] = cmt.value; grow(cmt); touch(); });
+      main.append(box, cmt);
       li.append(el('div', { class: 'acts' },
         el('button', { class: 'cam', type: 'button', 'aria-label': 'Tomar foto', onclick: () => takePhoto(s.key, it.id, false) },
           el('span', { class: 'ico', html: ICON.cam }), cntEl),
@@ -772,7 +775,8 @@
           renglones: a.items.map((it) => ({
             id: it.id, tipo: TAGS[it.k] || 'CIERRE', texto: it.t,
             estado: { ok: 'hecho', na: 'no aplica', pend: 'pendiente' }[status(s, it)],
-            respuesta: (d.a[it.id] || '').trim() || undefined,
+            respuesta: it.k !== 'f' ? ((d.a[it.id] || '').trim() || undefined) : undefined,
+            comentario: it.k === 'f' ? ((d.a[it.id] || '').trim() || undefined) : undefined,
             fotos: it.k === 'f' ? photosFor(s.key, it.id).map((p) => byPhoto.get(p.id)) : undefined
           })),
           notas: (d.n || '').trim(),
@@ -968,11 +972,25 @@
 
   /* ---------- service worker ---------- */
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
-    navigator.serviceWorker.register('./sw.js').catch((e) => console.warn('sw', e));
+    const hadController = !!navigator.serviceWorker.controller;
+    let swReg = null;
+    const checkUpdate = () => { if (swReg && navigator.onLine !== false) swReg.update().catch(() => {}); };
+    navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
+      .then((r) => { swReg = r; checkUpdate(); })
+      .catch((e) => console.warn('sw', e));
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') checkUpdate(); });
     navigator.serviceWorker.addEventListener('controllerchange', () => {
       const s = document.getElementById('sw-st');
       if (s) s.textContent = offlineText();
+      if (hadController) showUpdateBar();
     });
+  }
+  function showUpdateBar() {
+    if (document.getElementById('upd')) return;
+    const btn = el('button', { class: 'btn sm', type: 'button', text: 'Actualizar' });
+    btn.addEventListener('click', async () => { btn.disabled = true; await flush(); location.reload(); });
+    document.body.append(el('div', { class: 'upd', id: 'upd', role: 'status' }, el('span', { text: 'Hay una versión nueva de la app.' }), btn));
+    document.body.classList.add('has-upd');
   }
 
   route();

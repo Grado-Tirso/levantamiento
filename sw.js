@@ -3,7 +3,7 @@
   Cada vez que se publique un cambio, sube el número de CACHE para que los
   teléfonos descarguen la versión nueva la próxima vez que abran con internet.
 */
-const CACHE = 'levantamiento-1.1.0';
+const CACHE = 'levantamiento-1.2.0';
 const ASSETS = [
   './',
   './index.html',
